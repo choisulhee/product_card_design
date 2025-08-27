@@ -1,0 +1,129 @@
+*{
+    padding: 0;
+    margin: 0;
+}
+body{
+    height: 100vh;
+    font-family: 'Times New Roman', Times, serif;
+    background-color: black;
+    box-sizing:border-box;
+
+}
+.slider{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+}
+.slide{
+    margin: 10vh 10vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height:70vh;
+    width: 75vw;
+    background-color: black;
+    justify-content: flex-start;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+
+    
+} 
+
+
+.product{
+    margin: 15px 15px;
+    flex: 0 0 22vw;
+    height: 60vh;
+    border: 4px solid #50C878;
+    border-radius: 12px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap:15px;
+    background-color: black;
+    transform: scale(0.9);
+    opacity: 0.7;
+    transition: transform 0.6s;
+    scroll-snap-align: center;
+}
+.product p{
+    padding: 0 5px;
+    text-align: justify;
+}
+.product button{
+    height: 35px;
+    width: 200px;
+    background-color: rgb(26, 26, 26);
+    border: 2px solid #50C878;
+    border-radius: 8px;
+    color:#50C878 ;
+}
+.product button:hover{
+    box-shadow: 0 0 20px 5px #50C878;
+}
+.product a{
+    text-decoration: none;
+    color: #50C878;
+}
+.product img{
+    height: 50%;
+    width: 100%;
+   
+    
+}
+.stars{
+    font-size: 1.5rem;
+    color: gray;
+    display: flex;
+    flex-direction: row-reverse;
+}
+.stars i:hover,.stars i:hover~i{
+    color: gold;
+}
+
+.nav{
+    position: fixed;
+    left:46vw;
+    display: flex;
+    justify-content: center;
+    
+}
+body input {
+    display: none;
+}
+
+.bar {
+    width: 30px;
+    height: 13px;
+    border-radius: 50%;
+    background: gray;
+    margin: 5px;
+    display: inline-block;
+    cursor: pointer;
+}
+.bar:checked{
+    background-color:#50C878 ;
+}
+#s1:checked ~.slider .slide #p1,
+#s2:checked ~.slider .slide #p2,
+#s3:checked ~.slider .slide #p3,
+#s4:checked ~.slider .slide #p4{    
+    transform:scale(1.1);
+    opacity: 1;
+    z-index: 1;  
+    box-shadow: 0 0 10px #50C878;      
+}
+#s1:checked ~ .nav label[for="s1"],
+#s2:checked ~ .nav label[for="s2"],
+#s3:checked ~ .nav label[for="s3"],
+#s4:checked ~ .nav label[for="s4"] {
+    background-color: #50C878;
+    border: 2px solid white;
+}
+
